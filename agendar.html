@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Agendar - Tecnolas</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <img src="images/logo.png" alt="Logo de la Empresa" class="logo">
+    <h1>Agendar Servicio</h1>
+    <nav>
+      <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="seguimiento.html">Seguimiento</a></li>
+          <li><a href="agendar.html">Agendar</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+      </ul>
+   </nav>
+  </header>
+
+  <main>
+    <h2>Agendar una hora de servicio</h2>
+    <form id="formulario-agendar" onsubmit="enviarWhatsApp(event)">
+      <label for="nombre">Nombre:</label><br>
+      <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan Pérez"><br><br>
+  
+      <label for="dia">Día:</label><br>
+      <input type="date" id="dia" name="dia" required><br><br>
+  
+      <label for="hora">Hora:</label><br>
+      <input type="time" id="hora" name="hora" required><br><br>
+  
+      <button type="submit" style="margin-top: 10px; display: flex; align-items: center; gap: 8px; padding: 10px 15px; font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 16px; border: none; background-color: #25D366; color: white; border-radius: 6px; cursor: pointer;">
+        <img src="images/wsp.png" alt="WhatsApp" style="height: 20px;">
+        Agendar por WhatsApp
+      </button>
+    </form>
+  
+    <img src="images/agenda.png" alt="proceso" class="agendarimagen">
+  </main>
+  
+  <script>
+    function enviarWhatsApp(event) {
+      event.preventDefault(); // Evitar envío tradicional del formulario
+  
+      const nombre = document.getElementById('nombre').value.trim();
+      const dia = document.getElementById('dia').value;
+      const hora = document.getElementById('hora').value;
+  
+      if (nombre && dia && hora) {
+        const mensaje = `Hola, me gustaría agendar una hora.\nNombre: ${nombre}\nDía: ${dia}\nHora: ${hora}`;
+        const url = `https://wa.me/56983012352?text=${encodeURIComponent(mensaje)}`;
+        window.open(url, '_blank');
+      }
+    }
+  </script>

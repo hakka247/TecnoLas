@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Seguimiento - Tecnolas</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <img src="images/logo.png" alt="Logo de la Empresa" class="logo">
+    <h1>Seguimiento de Servicio</h1>
+    <nav>
+      <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="seguimiento.html">Seguimiento</a></li>
+          <li><a href="agendar.html">Agendar</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+      </ul>
+   </nav>
+  </header>
+
+  <main>
+    <h2>Consulta el estado de tu equipo</h2>
+    <form id="seguimiento-form" onsubmit="redirectToWhatsApp(event)">
+      <label for="codigo">Número de servicio:<br>
+        <input type="text" name="codigo" id="codigo" required>
+      </label><br>
+
+      <button type="button" style="margin-top: 10px; display: flex; align-items: center; gap: 8px; padding: 10px 15px; font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 16px; border: none; background-color: #25D366; color: white; border-radius: 6px; cursor: pointer;" onclick="redirectToWhatsApp(event)">
+        <img src="images/wsp.png" alt="WhatsApp" style="height: 20px;">
+        Consultar por WhatsApp
+      </button>
+    </form>
+  
+    <img src="images/proceso.png" alt="proceso" class="indeximagen">
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Tecnolas</p>
+  </footer>
+
+  <script>
+    // Función para redirigir a WhatsApp con el número de servicio
+    function redirectToWhatsApp(event) {
+      event.preventDefault();  // Evitar que el formulario se envíe de forma tradicional
+      const codigo = document.getElementById('codigo').value.trim();
+
+      if (codigo) {
+        const wspUrl = `https://wa.me/56983012352?text=Hola,%20me%20gustaría%20consultar%20el%20estado%20del%20servicio%20con%20el%20número%20de%20pedido%20${codigo}`;
+        window.location.href = wspUrl;  // Redirigir al enlace de WhatsApp
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Roboto', sans-serif;
+}
+/* NAV */
+nav {
+  background-color: #007BFF;
+  padding: 1rem;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  text-align: center;
+  margin: 0;
+}
+
+nav ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+nav ul li a:hover {
+  color: #ff9800;
+}
+
+/* MAIN */
+main {
+  padding: 20px;
+  max-width: 900px;
+  margin: 20px auto;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  width: 90%;
+}
+
+
+/* Títulos */
+h1 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 40px;
+  color: #007BFF;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 24px;
+  color: #007BFF;
+  margin-top: 20px;
+  border-bottom: 2px solid #007BFF;
+  padding-bottom: 5px;
+}
+
+/* Texto */
+p {
+  font-size: 16px;
+  color: #978484;
+  line-height: 1.6;
+}
+
+/* Listas */
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+ul li {
+  margin: 5px 0;
+}
+
+ul li a {
+  color: #007BFF;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+ul li a:hover {
+  text-decoration: underline;
+  color: #ff9800;
+}
+
+/* FOOTER */
+footer {
+  background-color: #007BFF;
+  color: rgb(141, 123, 123);
+  text-align: center;
+  padding: 15px 0;
+  font-size: 14px;
+  width: 100%;
+  margin-top: auto; /* ← ESTO es lo importante */
+}
+
+/* LOGO */
+.logo {
+  max-width: 110px;
+  height: auto;
+  margin-right: 20px;
+  float: left;
+}
+.indeximagen {
+  max-width: 360px; /* No limitar el tamaño máximo */
+  height: auto; /* Mantener la proporción original de la imagen */
+  display: block; /* Necesario para centrarla */
+  margin: 0 auto; /* Centrar la imagen horizontalmente */
+}
+.agendarimagen {
+  max-width: 200px; /* No limitar el tamaño máximo */
+  height: auto; /* Mantener la proporción original de la imagen */
+  display: block; /* Necesario para centrarla */
+  margin: 0 auto; /* Centrar la imagen horizontalmente */
+  
+}
+.agendarwsp {
+  max-width: 30px; /* No limitar el tamaño máximo */
+  height: auto; /* Mantener la proporción original de la imagen */
+  display: block; /* Necesario para centrarla */
+  margin: 0 auto; /* Centrar la imagen horizontalmente */
+  float: left;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 600px) {
+  nav ul {
+    text-align: left;
+  }
+
+  nav ul li {
+    display: block;
+    margin: 10px 0;
+  }
+
+  main {
+    padding: 15px;
+    width: 100%;
+  }
+}
